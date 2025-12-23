@@ -22,7 +22,8 @@ const RandomChar = () => {
     const updateChar = () => {
         clearError()
         const id = Math.floor(Math.random() * 20 + 1); // id от 1 до 20
-        getCharacter(id)
+        console.log(id);
+        getCharacter(id)        
             .then(onCharLoaded)
             .catch((e) => console.error('Marvel fetch error:', e));
     };

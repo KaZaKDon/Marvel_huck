@@ -2,7 +2,7 @@ import { useHttp } from "../hooks/http.hook";
 import { useCallback } from "react";
 
 const useMarvelService = () => {
-    const { loading, request, error, clearError } = useHttp();
+    const { loading, request, error, clearError, process, setProcess } = useHttp();
 
     const _apiBase = 'https://marvel-server-zeta.vercel.app/';
     const _apiKey = 'd4eecb0c66dedbfae4eab45d312fc1df';
@@ -24,9 +24,19 @@ const useMarvelService = () => {
     }, [request]);
 
     const getCharacter = useCallback(async (id) => {
+        console.log(id);
+        
         const res = await request(`${_apiBase}characters/${id}?apikey=${_apiKey}`);
+        console.log(res);
         return _transformCharacter(res.data.results[0]);
     }, [request]);
+
+    const getCharacterByName = async (name) => {
+    const res = await request(
+        `${_apiBase}characters?name=${name}&apikey=${_apiKey}`
+    );
+    return res.data.results;
+};
 
     const _transformComic = (comic) => {
         const thumbnail = `${comic.thumbnail.path}.${comic.thumbnail.extension}`;
@@ -61,7 +71,7 @@ const useMarvelService = () => {
         };
     };
 
-    return { loading, error, getAllCharacters, getCharacter, clearError, getAllComics, getComics };
+    return { loading, error, getAllCharacters, getCharacter, clearError, getAllComics, getComics, getCharacterByName, process, setProcess };
 };
 
 export default useMarvelService;

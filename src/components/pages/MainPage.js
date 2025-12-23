@@ -5,6 +5,8 @@ import CharInfo from "../charInfo/CharInfo";
 import RandomChar from "../randomChar/RandomChar";
 import ErrorBoundary from "../errorBoundary/ErrorBoundary";
 import decoration from '../../resources/img/vision.png';
+import CharSearchForm from "../CharSearchForm/CharSearchForm";
+import { Helmet } from "react-helmet";
 
 const MainPage = () => {
      const [selectedChar, setChar] = useState(null);
@@ -15,6 +17,13 @@ const MainPage = () => {
 
     return (
         <>
+            <Helmet>
+                <meta
+                    name="description"
+                    content="Marvel information portal"
+                />
+                <title>Marvel information portal</title>
+            </Helmet>
             <ErrorBoundary>
                 <RandomChar />
             </ErrorBoundary>
@@ -22,9 +31,14 @@ const MainPage = () => {
                     <ErrorBoundary>
                         <CharList onCharSelected={onCharSelected} />
                     </ErrorBoundary>
-                    <ErrorBoundary>
-                        <CharInfo charId={selectedChar} />
-                    </ErrorBoundary>
+                    <div>
+                        <ErrorBoundary>
+                            <CharInfo charId={selectedChar} />
+                        </ErrorBoundary>
+                        <ErrorBoundary>
+                            <CharSearchForm/>
+                        </ErrorBoundary>
+                    </div>
                 </div>
             <img className="bg-decoration" src={decoration} alt="vision" />
         </>

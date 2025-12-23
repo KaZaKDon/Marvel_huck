@@ -81,6 +81,7 @@ const CharList = ({ onCharSelected = () => {} }) => {
     const spiner = loading && !newItemLoading ? <Spinner /> : null;
     const content = renderItems(chars);
 
+    
     return (
         <div className="char__list">
             {errorMessage}

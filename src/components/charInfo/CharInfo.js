@@ -2,16 +2,16 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { charShape } from '../../utils/charShape';
 import './charInfo.scss';
-
+import setContent from '../../utils/setContent';
 import useMarvelService from '../../services/MarvelService';
-import Spinner from '../spinner/Spinner';
-import ErrorMessage from '../errorMessage/ErrorMessage';
-import Skeleton from '../skeleton/Skeleton';
+//import { data } from 'react-router-dom';
+
 
 const CharInfo = ({ charId }) => {
     const [char, setChar] = useState(null);
 
-    const {loading, error, getCharacter, clearError} = useMarvelService();
+    // eslint-disable-next-line no-unused-vars
+    const {loading, error, getCharacter, clearError, process, setProcess} = useMarvelService();
 
 useEffect(() => {
     if (!charId) return;
@@ -21,26 +21,21 @@ useEffect(() => {
         .then((charData) => {
             setChar(charData);
         })
+        .then(() => setProcess('confirmed'))
 
-}, [charId, clearError, getCharacter]); // эффект зависит от charId
+}, [charId, clearError, getCharacter, setProcess]); // эффект зависит от charId
+    
 
-    const skeleton = !char && !loading && !error ? <Skeleton /> : null;
-    const spinner = loading ? <Spinner /> : null;
-    const errorMessage = error ? <ErrorMessage /> : null;
-    const content = !(loading || error || !char) ? <View char={char} /> : null;
 
     return (
         <div className="char__info">
-            {skeleton}
-            {errorMessage}
-            {spinner}
-            {content}
+            {setContent(process, View, char)}
         </div>
     );
 };
 
-const View = ({ char }) => {
-    const { name, description, thumbnail, homepage, wiki, comics, imageAvailable } = char;
+const View = ({ data }) => {
+    const { name, description, thumbnail, homepage, wiki, comics, imageAvailable } = data;
 
     const descr = description
         ? description.length > 150
